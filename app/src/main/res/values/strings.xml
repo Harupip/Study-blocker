@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Study to Unlock</string>
+    <string name="accessibility_service_description">Blocks selected apps and routes the user into a short memory review before unlocking them.</string>
+</resources>
