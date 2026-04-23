@@ -12,6 +12,7 @@
 .cxx
 local.properties
 .gitnexus
+.worktrees/
 
 # Local AI assistant / editor guidance files
 .claude/
