@@ -2,6 +2,7 @@ package com.studytounlock.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.studytounlock.core.model.AppBlockMode
 import com.studytounlock.core.model.DashboardSummary
 import com.studytounlock.core.model.InstalledApp
 import com.studytounlock.core.model.PermissionStatusBundle
@@ -13,6 +14,7 @@ import com.studytounlock.data.repository.AnalyticsRepository
 import com.studytounlock.data.repository.BlockedAppsRepository
 import com.studytounlock.data.repository.StudyContentRepository
 import com.studytounlock.platform.apps.InstalledAppsRepository
+import com.studytounlock.platform.blocking.UnlockExpirySchedulerContract
 import com.studytounlock.platform.permissions.PermissionRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -42,6 +44,7 @@ class MainViewModel @Inject constructor(
     private val installedAppsRepository: InstalledAppsRepository,
     private val studyContentRepository: StudyContentRepository,
     private val analyticsRepository: AnalyticsRepository,
+    private val unlockExpiryScheduler: UnlockExpirySchedulerContract,
 ) : ViewModel() {
     private val refreshTick = MutableStateFlow(0)
 
@@ -103,7 +106,13 @@ class MainViewModel @Inject constructor(
         }
     }
 
-    fun toggleBlockedApp(packageName: String, appName: String, blocked: Boolean, setId: Long?) {
+    fun toggleBlockedApp(
+        packageName: String,
+        appName: String,
+        blocked: Boolean,
+        setId: Long?,
+        blockMode: AppBlockMode? = null,
+    ) {
         viewModelScope.launch {
             if (blocked) {
                 blockedAppsRepository.upsertBlockedApp(
@@ -111,8 +120,13 @@ class MainViewModel @Inject constructor(
                     appName = appName,
                     unlockDurationMinutes = uiState.value.defaultUnlockMinutes,
                     questionSetId = setId,
+                    blockMode = blockMode,
                 )
+                if (blockMode == AppBlockMode.PERMANENT) {
+                    unlockExpiryScheduler.cancel(packageName)
+                }
             } else {
+                unlockExpiryScheduler.cancel(packageName)
                 blockedAppsRepository.removeBlockedApp(packageName)
             }
             refresh()

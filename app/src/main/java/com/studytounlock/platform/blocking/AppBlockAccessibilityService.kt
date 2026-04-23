@@ -36,6 +36,7 @@ class AppBlockAccessibilityService : AccessibilityService() {
                     packageName = packageName,
                     unlockMinutes = decision.unlockDurationMinutes ?: 10,
                     questionSetId = decision.questionSetId,
+                    blockMode = decision.blockMode,
                 )
             }
         }

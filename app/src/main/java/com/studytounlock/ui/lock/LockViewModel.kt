@@ -3,6 +3,7 @@ package com.studytounlock.ui.lock
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.studytounlock.core.model.AppBlockMode
 import com.studytounlock.core.model.ReviewAnswer
 import com.studytounlock.core.model.ReviewCandidate
 import com.studytounlock.core.model.ReviewSessionResult
@@ -21,6 +22,7 @@ data class LockUiState(
     val loading: Boolean = true,
     val packageName: String = "",
     val unlockMinutes: Int = 10,
+    val blockMode: AppBlockMode = AppBlockMode.TIMED_UNLOCK,
     val setTitle: String = "",
     val passThreshold: Int = 80,
     val questions: List<ReviewCandidate> = emptyList(),
@@ -38,12 +40,21 @@ class LockViewModel @Inject constructor(
 ) : ViewModel() {
     private val packageName: String = savedStateHandle[LockActivity.EXTRA_PACKAGE_NAME] ?: ""
     private val unlockMinutes: Int = savedStateHandle[LockActivity.EXTRA_UNLOCK_MINUTES] ?: 10
+    private val blockMode: AppBlockMode = savedStateHandle.get<String>(LockActivity.EXTRA_BLOCK_MODE)
+        ?.let(AppBlockMode::valueOf)
+        ?: AppBlockMode.TIMED_UNLOCK
     private val questionSetId: Long? = (savedStateHandle.get<Long>(LockActivity.EXTRA_QUESTION_SET_ID) ?: -1L)
         .takeIf { it > 0 }
 
     private var reviewSessionId: Long = -1L
 
-    private val _uiState = MutableStateFlow(LockUiState(packageName = packageName, unlockMinutes = unlockMinutes))
+    private val _uiState = MutableStateFlow(
+        LockUiState(
+            packageName = packageName,
+            unlockMinutes = unlockMinutes,
+            blockMode = blockMode,
+        ),
+    )
     val uiState: StateFlow<LockUiState> = _uiState.asStateFlow()
 
     init {
@@ -82,7 +93,7 @@ class LockViewModel @Inject constructor(
                 },
                 passThresholdPercent = state.passThreshold,
             )
-            if (result.passed) {
+            if (result.passed && state.blockMode != AppBlockMode.PERMANENT) {
                 unlockRepository.grantUnlock(
                     packageName = packageName,
                     durationMinutes = unlockMinutes,
@@ -96,7 +107,9 @@ class LockViewModel @Inject constructor(
                 wasBlocked = true,
                 challengePresented = true,
                 challengePassed = result.passed,
-                unlockDurationMinutes = unlockMinutes.takeIf { result.passed },
+                unlockDurationMinutes = unlockMinutes.takeIf {
+                    result.passed && state.blockMode != AppBlockMode.PERMANENT
+                },
             )
             _uiState.value = state.copy(result = result)
         }

@@ -27,7 +27,7 @@ object AppModule {
             context,
             StudyToUnlockDatabase::class.java,
             "study_to_unlock.db",
-        ).fallbackToDestructiveMigration().build()
+        ).addMigrations(StudyToUnlockDatabase.MIGRATION_1_2).build()
 
     @Provides
     fun provideBlockedAppDao(db: StudyToUnlockDatabase): BlockedAppDao = db.blockedAppDao()

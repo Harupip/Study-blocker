@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
@@ -24,6 +25,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
@@ -46,6 +48,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.studytounlock.core.model.AppBlockMode
 import com.studytounlock.core.navigation.NavRoutes
 
 @Composable
@@ -237,9 +240,8 @@ private fun PermissionCard(
 @Composable
 private fun AppPickerScreen(
     state: MainUiState,
-    onToggle: (String, String, Boolean, Long?) -> Unit,
+    onToggle: (String, String, Boolean, Long?, AppBlockMode?) -> Unit,
 ) {
-    val blockedPackages = state.blockedApps.map { it.packageName }.toSet()
     val defaultSetId = state.questionSets.firstOrNull()?.id
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -250,11 +252,24 @@ private fun AppPickerScreen(
             Text("Choose distracting apps to block", style = MaterialTheme.typography.headlineMedium)
         }
         items(state.installedApps.filterNot { it.isSystemApp }) { app ->
+            val blockedRule = state.blockedApps.firstOrNull { it.packageName == app.packageName }
             AppRow(
                 appName = app.label,
                 packageName = app.packageName,
-                checked = blockedPackages.contains(app.packageName),
-                onCheckedChange = { checked -> onToggle(app.packageName, app.label, checked, defaultSetId) },
+                checked = blockedRule != null,
+                blockMode = blockedRule?.blockMode ?: AppBlockMode.TIMED_UNLOCK,
+                onCheckedChange = { checked ->
+                    onToggle(
+                        app.packageName,
+                        app.label,
+                        checked,
+                        defaultSetId,
+                        blockedRule?.blockMode ?: AppBlockMode.TIMED_UNLOCK,
+                    )
+                },
+                onBlockModeChange = { blockMode ->
+                    onToggle(app.packageName, app.label, true, defaultSetId, blockMode)
+                },
             )
         }
     }
@@ -265,21 +280,58 @@ private fun AppRow(
     appName: String,
     packageName: String,
     checked: Boolean,
+    blockMode: AppBlockMode,
     onCheckedChange: (Boolean) -> Unit,
+    onBlockModeChange: (AppBlockMode) -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Column {
-                Text(appName, style = MaterialTheme.typography.titleMedium)
-                Text(packageName, style = MaterialTheme.typography.bodySmall)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(appName, style = MaterialTheme.typography.titleMedium)
+                    Text(packageName, style = MaterialTheme.typography.bodySmall)
+                }
+                Switch(checked = checked, onCheckedChange = onCheckedChange)
             }
-            Switch(checked = checked, onCheckedChange = onCheckedChange)
+            if (checked) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BlockModeButton(
+                        label = "Timed",
+                        selected = blockMode == AppBlockMode.TIMED_UNLOCK,
+                        onClick = { onBlockModeChange(AppBlockMode.TIMED_UNLOCK) },
+                    )
+                    BlockModeButton(
+                        label = "Permanent",
+                        selected = blockMode == AppBlockMode.PERMANENT,
+                        onClick = { onBlockModeChange(AppBlockMode.PERMANENT) },
+                    )
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun BlockModeButton(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    OutlinedButton(
+        onClick = onClick,
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+        ),
+    ) {
+        Text(label)
     }
 }
 

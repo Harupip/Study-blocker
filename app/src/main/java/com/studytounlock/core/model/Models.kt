@@ -7,6 +7,11 @@ enum class BlockType {
     SCHEDULED,
 }
 
+enum class AppBlockMode {
+    TIMED_UNLOCK,
+    PERMANENT,
+}
+
 enum class QuestionType {
     MULTIPLE_CHOICE,
     TYPING,
@@ -40,6 +45,7 @@ data class BlockingDecision(
     val packageName: String,
     val unlockDurationMinutes: Int? = null,
     val questionSetId: Long? = null,
+    val blockMode: AppBlockMode = AppBlockMode.TIMED_UNLOCK,
 )
 
 data class InstalledApp(

@@ -1,39 +1,47 @@
 package com.studytounlock.domain.blocking
 
+import com.studytounlock.core.model.AppBlockMode
 import com.studytounlock.core.model.BlockingDecision
 import com.studytounlock.core.model.BlockingDecisionReason
 import com.studytounlock.data.repository.BlockedAppsRepository
-import com.studytounlock.data.repository.UnlockRepository
-import java.time.Instant
+import com.studytounlock.data.local.UnlockSessionEntity
 import javax.inject.Inject
 import javax.inject.Singleton
+
+interface ActiveUnlockProvider {
+    suspend fun getActiveUnlock(packageName: String): UnlockSessionEntity?
+}
 
 @Singleton
 class BlockingCoordinator @Inject constructor(
     private val blockedAppsRepository: BlockedAppsRepository,
-    private val unlockRepository: UnlockRepository,
+    private val unlockRepository: ActiveUnlockProvider,
 ) {
     suspend fun isBlockedNow(packageName: String): BlockingDecision {
         val rule = blockedAppsRepository.getRule(packageName)
             ?: return BlockingDecision(false, BlockingDecisionReason.NOT_BLOCKED, packageName)
 
         if (!rule.isEnabled) {
-            return BlockingDecision(false, BlockingDecisionReason.RULE_DISABLED, packageName)
+            return BlockingDecision(false, BlockingDecisionReason.RULE_DISABLED, packageName, blockMode = rule.blockMode)
         }
 
-        val unlock = unlockRepository.getActiveUnlock(packageName)
-        if (unlock != null) {
-            return BlockingDecision(
-                shouldBlock = false,
-                reason = BlockingDecisionReason.ALREADY_UNLOCKED,
-                packageName = packageName,
-                unlockDurationMinutes = rule.unlockDurationMinutes,
-            )
+        if (rule.blockMode != AppBlockMode.PERMANENT) {
+            val unlock = unlockRepository.getActiveUnlock(packageName)
+            if (unlock != null) {
+                return BlockingDecision(
+                    shouldBlock = false,
+                    reason = BlockingDecisionReason.ALREADY_UNLOCKED,
+                    packageName = packageName,
+                    unlockDurationMinutes = rule.unlockDurationMinutes,
+                    questionSetId = rule.questionSetId,
+                    blockMode = rule.blockMode,
+                )
+            }
         }
 
-        val activeNow = blockedAppsRepository.isRuleActiveNow(rule, Instant.now().toEpochMilli())
+        val activeNow = blockedAppsRepository.isRuleActiveNow(rule, System.currentTimeMillis())
         if (!activeNow) {
-            return BlockingDecision(false, BlockingDecisionReason.OUTSIDE_SCHEDULE, packageName)
+            return BlockingDecision(false, BlockingDecisionReason.OUTSIDE_SCHEDULE, packageName, blockMode = rule.blockMode)
         }
 
         return BlockingDecision(
@@ -42,6 +50,7 @@ class BlockingCoordinator @Inject constructor(
             packageName = packageName,
             unlockDurationMinutes = rule.unlockDurationMinutes,
             questionSetId = rule.questionSetId,
+            blockMode = rule.blockMode,
         )
     }
 }

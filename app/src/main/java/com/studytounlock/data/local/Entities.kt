@@ -3,6 +3,7 @@ package com.studytounlock.data.local
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.studytounlock.core.model.AppBlockMode
 import com.studytounlock.core.model.BlockType
 import com.studytounlock.core.model.FamiliarityLevel
 import com.studytounlock.core.model.QuestionType
@@ -21,6 +22,8 @@ data class BlockedAppEntity(
     val scheduleId: Long? = null,
     @ColumnInfo(name = "unlock_duration_minutes")
     val unlockDurationMinutes: Int = 10,
+    @ColumnInfo(name = "block_mode")
+    val blockMode: AppBlockMode = AppBlockMode.TIMED_UNLOCK,
     @ColumnInfo(name = "difficulty")
     val difficulty: Int = 1,
     @ColumnInfo(name = "question_set_id")

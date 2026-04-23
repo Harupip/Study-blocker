@@ -3,6 +3,8 @@ package com.studytounlock.data.repository
 import com.studytounlock.core.model.UnlockSessionStatus
 import com.studytounlock.data.local.UnlockSessionDao
 import com.studytounlock.data.local.UnlockSessionEntity
+import com.studytounlock.domain.blocking.ActiveUnlockProvider
+import com.studytounlock.platform.blocking.UnlockExpirySchedulerContract
 import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -10,9 +12,9 @@ import javax.inject.Singleton
 @Singleton
 class UnlockRepository @Inject constructor(
     private val unlockSessionDao: UnlockSessionDao,
-    private val unlockExpiryScheduler: com.studytounlock.platform.blocking.UnlockExpiryScheduler,
-) {
-    suspend fun getActiveUnlock(packageName: String): UnlockSessionEntity? {
+    private val unlockExpiryScheduler: UnlockExpirySchedulerContract,
+) : ActiveUnlockProvider {
+    override suspend fun getActiveUnlock(packageName: String): UnlockSessionEntity? {
         expireIfNeeded()
         return unlockSessionDao.getActiveByPackage(packageName)
     }

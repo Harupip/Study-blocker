@@ -1,6 +1,7 @@
 package com.studytounlock.data.local
 
 import androidx.room.TypeConverter
+import com.studytounlock.core.model.AppBlockMode
 import com.studytounlock.core.model.BlockType
 import com.studytounlock.core.model.FamiliarityLevel
 import com.studytounlock.core.model.QuestionType
@@ -12,6 +13,12 @@ class RoomConverters {
 
     @TypeConverter
     fun fromBlockType(value: BlockType): String = value.name
+
+    @TypeConverter
+    fun toAppBlockMode(value: String): AppBlockMode = AppBlockMode.valueOf(value)
+
+    @TypeConverter
+    fun fromAppBlockMode(value: AppBlockMode): String = value.name
 
     @TypeConverter
     fun toQuestionType(value: String): QuestionType = QuestionType.valueOf(value)

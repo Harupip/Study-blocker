@@ -1,9 +1,11 @@
 package com.studytounlock.data.repository
 
+import com.studytounlock.core.model.AppBlockMode
 import com.studytounlock.core.model.BlockType
 import com.studytounlock.data.local.BlockScheduleDao
 import com.studytounlock.data.local.BlockedAppDao
 import com.studytounlock.data.local.BlockedAppEntity
+import com.studytounlock.platform.blocking.UnlockExpirySchedulerContract
 import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -13,12 +15,14 @@ import kotlinx.coroutines.flow.Flow
 class BlockedAppsRepository @Inject constructor(
     private val blockedAppDao: BlockedAppDao,
     private val blockScheduleDao: BlockScheduleDao,
+    private val unlockExpiryScheduler: UnlockExpirySchedulerContract,
 ) {
     fun observeBlockedApps(): Flow<List<BlockedAppEntity>> = blockedAppDao.observeAll()
 
     suspend fun getRule(packageName: String): BlockedAppEntity? = blockedAppDao.getByPackage(packageName)
 
     suspend fun removeBlockedApp(packageName: String) {
+        unlockExpiryScheduler.cancel(packageName)
         blockedAppDao.delete(packageName)
     }
 
@@ -27,6 +31,7 @@ class BlockedAppsRepository @Inject constructor(
         appName: String,
         unlockDurationMinutes: Int,
         questionSetId: Long? = null,
+        blockMode: AppBlockMode? = null,
     ) {
         val now = Instant.now().toEpochMilli()
         val existing = blockedAppDao.getByPackage(packageName)
@@ -37,6 +42,7 @@ class BlockedAppsRepository @Inject constructor(
                 blockType = existing?.blockType ?: BlockType.ALWAYS,
                 scheduleId = existing?.scheduleId,
                 unlockDurationMinutes = unlockDurationMinutes,
+                blockMode = blockMode ?: existing?.blockMode ?: AppBlockMode.TIMED_UNLOCK,
                 difficulty = existing?.difficulty ?: 1,
                 questionSetId = questionSetId ?: existing?.questionSetId,
                 isEnabled = true,

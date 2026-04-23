@@ -19,6 +19,11 @@ interface LockOverlayLauncher {
     fun launch(packageName: String, unlockMinutes: Int, questionSetId: Long?)
 }
 
+interface UnlockExpirySchedulerContract {
+    fun schedule(packageName: String, triggerAtMillis: Long, unlockMinutes: Int, questionSetId: Long?)
+    fun cancel(packageName: String)
+}
+
 @Singleton
 class UnlockExpiryMonitor @Inject constructor(
     private val foregroundAppDetector: ForegroundAppDetector,
@@ -74,8 +79,19 @@ class UsageStatsForegroundAppDetector @Inject constructor(
 class UnlockExpiryScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
     private val permissionRepository: PermissionRepository,
-) {
-    fun schedule(packageName: String, triggerAtMillis: Long, unlockMinutes: Int, questionSetId: Long?) {
+) : UnlockExpirySchedulerContract {
+    override fun cancel(packageName: String) {
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        alarmManager.cancel(
+            pendingIntent(
+                packageName = packageName,
+                unlockMinutes = 0,
+                questionSetId = null,
+            ),
+        )
+    }
+
+    override fun schedule(packageName: String, triggerAtMillis: Long, unlockMinutes: Int, questionSetId: Long?) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pendingIntent = pendingIntent(
             packageName = packageName,

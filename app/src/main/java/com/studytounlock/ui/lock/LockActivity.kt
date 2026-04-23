@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.studytounlock.core.model.AppBlockMode
 import com.studytounlock.core.model.QuestionType
 import com.studytounlock.core.model.ReviewCandidate
 import com.studytounlock.ui.theme.StudyToUnlockTheme
@@ -57,6 +58,7 @@ class LockActivity : ComponentActivity() {
         const val EXTRA_PACKAGE_NAME = "package_name"
         const val EXTRA_UNLOCK_MINUTES = "unlock_minutes"
         const val EXTRA_QUESTION_SET_ID = "question_set_id"
+        const val EXTRA_BLOCK_MODE = "block_mode"
     }
 }
 
@@ -75,14 +77,18 @@ private fun LockScreen(
             verticalArrangement = Arrangement.Center,
         ) {
             Text(
-                text = if (state.result.passed) "You unlocked ${state.packageName.substringAfterLast('.')} for ${state.unlockMinutes} minutes." else "Review incomplete. Try again before opening this app.",
+                text = when {
+                    !state.result.passed -> "Review incomplete. Try again before opening this app."
+                    state.blockMode == AppBlockMode.PERMANENT -> "${state.packageName.substringAfterLast('.')} stays blocked."
+                    else -> "You unlocked ${state.packageName.substringAfterLast('.')} for ${state.unlockMinutes} minutes."
+                },
                 style = MaterialTheme.typography.headlineSmall,
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text("Score: ${state.result.scorePercent}%")
             Spacer(modifier = Modifier.height(24.dp))
             Button(onClick = onDone) {
-                Text(if (state.result.passed) "Continue" else "Close")
+                Text(if (state.result.passed && state.blockMode != AppBlockMode.PERMANENT) "Continue" else "Close")
             }
         }
         return
