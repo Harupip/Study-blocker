@@ -1,0 +1,15 @@
+{
+  "instanceId": "asset-stub-assets-99f4ec41369e4c4e890a386fcf290104-1776838106779",
+  "assetId": "assets/99f4ec41369e4c4e890a386fcf290104",
+  "displayName": "Study to Unlock - Dark Mode",
+  "version": "1",
+  "exportType": "metadata-only",
+  "note": "Stitch MCP did not provide hosted download URLs for this design system.",
+  "source": "mcp__stitch__.list_design_systems",
+  "theme": {
+    "colorMode": "DARK",
+    "bodyFont": "MANROPE",
+    "headlineFont": "PLUS_JAKARTA_SANS",
+    "labelFont": "MANROPE"
+  }
+}

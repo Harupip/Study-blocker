@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blocked Apps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#101712",
+                        "surface-dim": "#101712",
+                        "surface-bright": "#1c211b",
+                        "surface-container-lowest": "#0b0f0b",
+                        "surface-container-low": "#141a16",
+                        "surface-container": "#1c211b",
+                        "surface-container-high": "#272b26",
+                        "surface-container-highest": "#313630",
+                        "on-surface": "#ffffff",
+                        "on-surface-variant": "#e0e4dd",
+                        "outline": "#a9b7aa",
+                        "outline-variant": "#313630",
+                        "background": "#101712",
+                        "on-background": "#ffffff",
+                        "primary": "#d0bcff",
+                        "on-primary": "#381e72",
+                        "primary-container": "#4f378b",
+                        "on-primary-container": "#eaddff",
+                        "secondary": "#ccc2dc",
+                        "on-secondary": "#332d41",
+                        "secondary-container": "#4a4458",
+                        "on-secondary-container": "#e8def8",
+                        "tertiary": "#efb8c8",
+                        "on-tertiary": "#492532",
+                        "tertiary-container": "#633b48",
+                        "on-tertiary-container": "#ffd8e4",
+                        "error": "#f2b8b5",
+                        "on-error": "#601410",
+                        "error-container": "#8c1d18",
+                        "on-error-container": "#f9dedc",
+                        "surface-card-light": "#1c211b",
+                        "surface-variant": "#272b26",
+                        "success-light": "#d0bcff",
+                        "text-secondary-light": "#b8ccb7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xxl": "24px",
+                        "gutter": "16px",
+                        "md": "12px",
+                        "xl": "20px",
+                        "lg": "16px",
+                        "sm": "8px",
+                        "edge-margin": "24px",
+                        "huge": "32px"
+                    },
+                    "fontFamily": {
+                        "button": ["Plus Jakarta Sans"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "title-2": ["Plus Jakarta Sans"],
+                        "title-1": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "section-head": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "button": ["16px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "title-2": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "title-1": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "section-head": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-xl rounded-b-[24px] sticky top-0 z-50 border-none shadow-[0_4px_20px_-10px_rgba(0,0,0,0.5)] flex justify-between items-center px-6 py-4 w-full">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User avatar portrait" class="w-full h-full object-cover" data-alt="close up portrait of a young woman smiling gently in soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACX0jsn81sgMyTvvSutYoW6lNpbuFoUZED_tp-p_O0sqtnFb0JghP_oCCSbkbajjcx3m742wtyWohuAOg_3WNh1CN8Ah_aPdvC39LifF9tZlpER2aaU56Mj6b5I-r7cc27DWbPljutvz8i_2lsJj6kza_6KIjf2XrxN_XmtvurDnr33ayjzduJP6HZ5yVT0G8CHyOvfSw5iW1Y6ZhoKsr2YV_71pODQVlm6EMmNq2_jEAoDTOZFk_1uwG6B7LWGERKCSfMhpGR2Ctc"/>
+</div>
+<h1 class="text-on-surface font-extrabold text-lg font-['Plus_Jakarta_Sans'] font-semibold tracking-tight">Study to Unlock</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">local_fire_department</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="px-6 py-6 max-w-2xl mx-auto flex flex-col gap-6">
+<!-- Header & Intro -->
+<div class="flex flex-col gap-2">
+<h2 class="font-display text-display text-on-background">App Focus</h2>
+<p class="font-body-lg text-body-lg text-text-secondary-light">Select which apps to lock while studying.</p>
+</div>
+<!-- Search Bar -->
+<div class="relative w-full shadow-sm rounded-full bg-surface-container border border-outline-variant focus-within:border-primary transition-colors duration-200 flex items-center px-4 py-3">
+<span class="material-symbols-outlined text-outline mr-3">search</span>
+<input class="w-full bg-transparent border-none outline-none font-body-lg text-body-lg text-on-surface placeholder:text-outline p-0 focus:ring-0" placeholder="Search apps..." type="text"/>
+</div>
+<!-- Filter Pills -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar py-1">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-button text-button shadow-sm whitespace-nowrap">All Apps</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface font-button text-button hover:bg-surface-variant transition-colors whitespace-nowrap">Blocked</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface font-button text-button hover:bg-surface-variant transition-colors whitespace-nowrap">Social</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface font-button text-button hover:bg-surface-variant transition-colors whitespace-nowrap">Games</button>
+</div>
+<!-- App List -->
+<div class="flex flex-col gap-4 mt-2">
+<!-- App Card: Blocked -->
+<div class="bg-surface-card-light rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.2)] border border-outline-variant flex items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+<img alt="Instagram Icon" class="w-full h-full object-cover opacity-90" data-alt="abstract colorful gradient matching popular social media icon aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg7NRmcgVk9z_4ifyvWdx9LGsgHdyC9b759JGXN-6SxaU0sDvwZDAVLgz7J9nVrR9n9dgzweBfy197oYHdivpv_f68kutxGJNAjrO-Eq-BTqORQlI7bGfeLOIw8GjGcLIpGsKbR-Ydlpa5msFhBoZ_GdD0_4XQhKnRcG6g9DuUooSPXkbpj3DBeCX2m-Qr4T6D-0HCviv57DT1Krmut0uECi_gT9yzWU5U1v3QVEW3VYorDSPyAwzOtvybs14Z_eAwnQLfScVREeIG"/>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-2 text-title-2 text-on-background leading-tight">Instagram</h3>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-caption text-caption">
+<span class="material-symbols-outlined text-[14px]">lock</span> Blocked
+                            </span>
+</div>
+</div>
+</div>
+<!-- Active Toggle -->
+<button class="w-12 h-7 bg-primary rounded-full p-1 flex justify-end items-center shadow-inner transition-all duration-300">
+<div class="w-5 h-5 bg-on-primary rounded-full shadow-sm"></div>
+</button>
+</div>
+<!-- App Card: Blocked with Quick Tag -->
+<div class="bg-surface-card-light rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.2)] border border-outline-variant flex items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+<span class="material-symbols-outlined text-white text-3xl">chat</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-2 text-title-2 text-on-background leading-tight">Messages</h3>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-caption text-caption">
+<span class="material-symbols-outlined text-[14px]">timer</span> Unlock 5m
+                            </span>
+</div>
+</div>
+</div>
+<!-- Active Toggle -->
+<button class="w-12 h-7 bg-primary rounded-full p-1 flex justify-end items-center shadow-inner transition-all duration-300">
+<div class="w-5 h-5 bg-on-primary rounded-full shadow-sm"></div>
+</button>
+</div>
+<!-- App Card: Unblocked -->
+<div class="bg-surface-card-light rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.2)] border border-outline-variant flex items-center justify-between gap-4 opacity-75">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+<span class="material-symbols-outlined text-white text-3xl">smart_display</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-2 text-title-2 text-on-background leading-tight">YouTube</h3>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-variant font-caption text-caption">
+                                Unrestricted
+                            </span>
+</div>
+</div>
+</div>
+<!-- Inactive Toggle -->
+<button class="w-12 h-7 bg-surface-variant rounded-full p-1 flex justify-start items-center shadow-inner transition-all duration-300">
+<div class="w-5 h-5 bg-outline rounded-full shadow-sm"></div>
+</button>
+</div>
+<!-- App Card: Unblocked -->
+<div class="bg-surface-card-light rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.2)] border border-outline-variant flex items-center justify-between gap-4 opacity-75">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+<span class="material-symbols-outlined text-white text-3xl">music_note</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-2 text-title-2 text-on-background leading-tight">Spotify</h3>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-variant font-caption text-caption">
+                                Unrestricted
+                            </span>
+</div>
+</div>
+</div>
+<!-- Inactive Toggle -->
+<button class="w-12 h-7 bg-surface-variant rounded-full p-1 flex justify-start items-center shadow-inner transition-all duration-300">
+<div class="w-5 h-5 bg-outline rounded-full shadow-sm"></div>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container/90 backdrop-blur-lg rounded-t-[32px] fixed bottom-0 left-0 w-full z-50 border-t border-outline-variant shadow-[0_-8px_30px_rgba(0,0,0,0.2)] flex justify-around items-center px-4 pt-3 pb-6 md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-2 hover:text-on-surface">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-[20px] px-5 py-2 scale-90 duration-200 transition-transform">
+<span class="material-symbols-outlined fill mb-1">apps</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold">Apps</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-2 hover:text-on-surface">
+<span class="material-symbols-outlined mb-1">menu_book</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold">Study</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-2 hover:text-on-surface">
+<span class="material-symbols-outlined mb-1">query_stats</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-2 hover:text-on-surface">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold">Settings</span>
+</button>
+</nav>
+</body></html>

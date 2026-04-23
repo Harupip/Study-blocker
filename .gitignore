@@ -12,3 +12,14 @@
 .cxx
 local.properties
 .gitnexus
+
+# Local AI assistant / editor guidance files
+.claude/
+AGENTS.md
+agents.md
+CLAUDE.md
+claude.md
+CODEX.md
+codex.md
+GEMINI.md
+gemini.md

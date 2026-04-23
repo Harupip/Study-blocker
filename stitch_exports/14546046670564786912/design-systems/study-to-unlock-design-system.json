@@ -1,0 +1,15 @@
+{
+  "instanceId": "asset-stub-assets-b64ea73e6296426fa583c6a3725a7168-1776833524133",
+  "assetId": "assets/b64ea73e6296426fa583c6a3725a7168",
+  "displayName": "Study to Unlock Design System",
+  "version": "1",
+  "exportType": "metadata-only",
+  "note": "Stitch MCP did not provide hosted download URLs for this design system.",
+  "source": "mcp__stitch__.list_design_systems",
+  "theme": {
+    "colorMode": "LIGHT",
+    "bodyFont": "PLUS_JAKARTA_SANS",
+    "headlineFont": "PLUS_JAKARTA_SANS",
+    "labelFont": "PLUS_JAKARTA_SANS"
+  }
+}

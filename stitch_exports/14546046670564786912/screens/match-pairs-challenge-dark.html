@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learning Challenge - Match Pairs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#c9ecc8",
+                        "on-primary": "#04210c",
+                        "primary-container": "#D0BCFF",
+                        "on-primary-container": "#381E72",
+                        "secondary": "#CCC2DC",
+                        "on-secondary": "#332D41",
+                        "secondary-container": "#3b2d59",
+                        "on-secondary-container": "#EADDFF",
+                        "tertiary": "#EFB8C8",
+                        "on-tertiary": "#492532",
+                        "tertiary-container": "#633B48",
+                        "on-tertiary-container": "#FFD8E4",
+                        "error": "#F2B8B5",
+                        "on-error": "#601410",
+                        "error-container": "#8C1D18",
+                        "on-error-container": "#F9DEDC",
+                        "background": "#101712",
+                        "on-background": "#FFFFFF",
+                        "surface": "#101712",
+                        "on-surface": "#FFFFFF",
+                        "surface-variant": "#49454F",
+                        "on-surface-variant": "#A9B7AA",
+                        "outline": "#5B6B5E",
+                        "outline-variant": "#5B6B5E",
+                        "surface-container-highest": "#1D2820",
+                        "surface-container-high": "#1D2820",
+                        "surface-container": "#162019",
+                        "surface-container-low": "#162019",
+                        "surface-container-lowest": "#162019",
+                        "surface-bright": "#253328",
+                        "surface-dim": "#101712",
+                        "inverse-surface": "#E6E0E9",
+                        "inverse-on-surface": "#322F35",
+                        "inverse-primary": "#6750A4"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        xs: "4px",
+                        xxl: "24px",
+                        gutter: "16px",
+                        md: "12px",
+                        xl: "20px",
+                        lg: "16px",
+                        sm: "8px",
+                        "edge-margin": "24px",
+                        huge: "32px"
+                    },
+                    fontFamily: {
+                        button: ["Plus Jakarta Sans"],
+                        caption: ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "title-2": ["Plus Jakarta Sans"],
+                        "title-1": ["Plus Jakarta Sans"],
+                        display: ["Plus Jakarta Sans"],
+                        "section-head": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        button: ["16px", { lineHeight: "1.2", fontWeight: "600" }],
+                        caption: ["12px", { lineHeight: "1.4", fontWeight: "500" }],
+                        "body-lg": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "title-2": ["20px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "title-1": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+                        display: ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "section-head": ["18px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "1.6", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #101712;
+            color: #FFFFFF;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased relative overflow-hidden">
+<!-- Decorative Background Elements -->
+<div class="fixed inset-0 z-0 pointer-events-none opacity-40">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-tertiary-container rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-secondary-container rounded-full blur-[120px]"></div>
+</div>
+<!-- Main Content Area (No Navigation Shell for Transactional/Task Focus) -->
+<main class="flex-grow z-10 flex flex-col px-edge-margin pt-xxl pb-huge max-w-md mx-auto w-full relative">
+<!-- Header / Progress Area -->
+<header class="flex items-center gap-gutter mb-xl">
+<!-- Close Button (Implies temporary departure) -->
+<button aria-label="Close Challenge" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest text-on-surface hover:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<!-- Progress Bar -->
+<div class="flex-grow h-4 bg-surface-container-highest rounded-full relative overflow-hidden flex items-center">
+<div class="absolute inset-y-0 left-0 bg-primary-container rounded-full w-[60%] shadow-[0_0_10px_rgba(208,188,255,0.5)]"></div>
+<!-- Seed Icon at start of progress -->
+<span class="material-symbols-outlined text-[14px] text-on-primary-container absolute left-2 z-10" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<!-- Hearts / Lives -->
+<div class="flex items-center gap-xs text-error">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-button text-button text-error">4</span>
+</div>
+</header>
+<!-- Prompt -->
+<div class="mb-xxl text-center">
+<h1 class="font-title-1 text-title-1 text-on-surface mb-sm">Tap the matching pairs</h1>
+</div>
+<!-- Matching Grid -->
+<div class="grid grid-cols-2 gap-gutter flex-grow content-start">
+<!-- Left Column (English words) -->
+<div class="flex flex-col gap-md">
+<!-- Selected / Active state -->
+<button class="w-full bg-secondary-container text-on-secondary-container border-2 border-primary-container rounded-xl py-lg px-md font-section-head text-section-head shadow-[0_4px_12px_rgba(208,188,255,0.2)] transform scale-95 transition-all flex items-center justify-center text-center min-h-[80px]">
+                    Environment
+                </button>
+<!-- Default state -->
+<button class="w-full bg-surface-container-lowest text-on-surface border-2 border-surface-container-highest rounded-xl py-lg px-md font-section-head text-section-head shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:bg-surface-bright hover:border-outline-variant transition-all flex items-center justify-center text-center min-h-[80px]">
+                    Sustainable
+                </button>
+<button class="w-full bg-surface-container-lowest text-on-surface border-2 border-surface-container-highest rounded-xl py-lg px-md font-section-head text-section-head shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:bg-surface-bright hover:border-outline-variant transition-all flex items-center justify-center text-center min-h-[80px]">
+                    Pollution
+                </button>
+<!-- Correctly matched state (Disabled/Faded) -->
+<button class="w-full bg-surface-container-high text-outline opacity-50 border-2 border-surface-container-highest rounded-xl py-lg px-md font-section-head text-section-head flex items-center justify-center text-center min-h-[80px]" disabled="">
+                    Ecosystem
+                </button>
+</div>
+<!-- Right Column (Vietnamese meanings) -->
+<div class="flex flex-col gap-md">
+<!-- Default state -->
+<button class="w-full bg-surface-container-lowest text-on-surface border-2 border-surface-container-highest rounded-xl py-lg px-md font-section-head text-section-head shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:bg-surface-bright hover:border-outline-variant transition-all flex items-center justify-center text-center min-h-[80px]">
+                    Bền vững
+                </button>
+<!-- Selected / Active state to match with Left Column -->
+<button class="w-full bg-secondary-container text-on-secondary-container border-2 border-primary-container rounded-xl py-lg px-md font-section-head text-section-head shadow-[0_4px_12px_rgba(208,188,255,0.2)] transform scale-95 transition-all flex items-center justify-center text-center min-h-[80px]">
+                    Môi trường
+                </button>
+<!-- Correctly matched state (Disabled/Faded) -->
+<button class="w-full bg-surface-container-high text-outline opacity-50 border-2 border-surface-container-highest rounded-xl py-lg px-md font-section-head text-section-head flex items-center justify-center text-center min-h-[80px]" disabled="">
+                    Hệ sinh thái
+                </button>
+<button class="w-full bg-surface-container-lowest text-on-surface border-2 border-surface-container-highest rounded-xl py-lg px-md font-section-head text-section-head shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:bg-surface-bright hover:border-outline-variant transition-all flex items-center justify-center text-center min-h-[80px]">
+                    Ô nhiễm
+                </button>
+</div>
+<!-- Connection Line Element (Decorative representation of the matching effect) -->
+<svg class="absolute inset-0 pointer-events-none w-full h-full z-0" style="opacity: 0.6;">
+<path d="M 150 250 C 200 250, 200 350, 250 350" fill="none" stroke="#D0BCFF" stroke-dasharray="8,8" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+<!-- Action Area (Sticky Bottom) -->
+<div class="mt-auto pt-xl">
+<button class="w-full bg-primary text-on-primary font-button text-button py-4 rounded-xl shadow-[0_4px_14px_rgba(201,236,200,0.2)] hover:opacity-90 transition-all flex justify-center items-center h-14">
+                Check
+            </button>
+</div>
+</main>
+</body></html>

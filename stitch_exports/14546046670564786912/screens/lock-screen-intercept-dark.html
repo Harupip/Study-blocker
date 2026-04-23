@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Focus Intercept</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#d0bcff",
+                      "on-primary": "#381e72",
+                      "primary-container": "#4f378b",
+                      "on-primary-container": "#eaddff",
+                      "secondary": "#ccc2dc",
+                      "on-secondary": "#332d41",
+                      "secondary-container": "#4a4458",
+                      "on-secondary-container": "#e8def8",
+                      "tertiary": "#efb8c8",
+                      "on-tertiary": "#492532",
+                      "tertiary-container": "#633b48",
+                      "on-tertiary-container": "#ffd8e4",
+                      "error": "#f2b8b5",
+                      "on-error": "#601410",
+                      "error-container": "#8c1d18",
+                      "on-error-container": "#f9dedc",
+                      "background": "#141218",
+                      "on-background": "#e6e0e9",
+                      "surface": "#141218",
+                      "on-surface": "#e6e0e9",
+                      "surface-variant": "#49454f",
+                      "on-surface-variant": "#cac4d0",
+                      "outline": "#938f99",
+                      "outline-variant": "#49454f",
+                      "surface-container-lowest": "#0f0d13",
+                      "surface-container-low": "#1d1b20",
+                      "surface-container": "#211f26",
+                      "surface-container-high": "#2b2930",
+                      "surface-container-highest": "#36343b",
+                      "inverse-surface": "#e6e0e9",
+                      "inverse-on-surface": "#322f35",
+                      "inverse-primary": "#6750a4",
+                      "surface-dim": "#141218",
+                      "surface-bright": "#3b383e",
+                      "surface-tint": "#d0bcff",
+                      "secondary-moss": "#ccc2dc",
+                      "surface-card-light": "#211f26",
+                      "surface-card-dark": "#1d1b20"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "xxl": "24px",
+                      "gutter": "16px",
+                      "md": "12px",
+                      "xl": "20px",
+                      "lg": "16px",
+                      "sm": "8px",
+                      "edge-margin": "24px",
+                      "huge": "32px"
+              },
+              "fontFamily": {
+                      "button": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "caption": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-2": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-1": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "section-head": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-sm": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "button": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-2": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-1": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "section-head": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+</head>
+<body class="bg-[#101712] min-h-screen relative overflow-hidden flex items-center justify-center font-body-lg text-[#EEF6EE] antialiased">
+<main class="relative z-10 w-full max-w-[400px] px-gutter flex justify-center items-center h-full mx-auto">
+<div class="bg-[#1D2820] rounded-[36px] p-8 flex flex-col items-center text-center shadow-[0_24px_48px_-12px_rgba(0,0,0,0.5)] border border-white/5 w-full">
+<div class="w-24 h-24 rounded-[28px] bg-black mb-6 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.5)] flex items-center justify-center flex-shrink-0 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-tr from-gray-900 to-black"></div>
+<span class="material-symbols-outlined text-white text-[48px] relative z-10 drop-shadow-md" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<h1 class="font-title-1 text-title-1 text-[#EEF6EE] mb-4 leading-tight">
+                Do you really want to open TikTok right now?
+            </h1>
+<div class="inline-flex items-center gap-2 bg-[#162019] border border-white/10 px-4 py-2 rounded-full mb-10 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-[#c9ecc8]" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span class="font-body-sm text-body-sm text-[#EEF6EE]">Bạn đã mở 5 lần hôm nay</span>
+</div>
+<div class="w-full flex flex-col gap-4">
+<button class="w-full bg-[#c9ecc8] text-[#04210c] font-button text-button py-[18px] px-6 rounded-full shadow-[0_8px_20px_-6px_rgba(201,236,200,0.2)] hover:bg-[#aedfbc] hover:shadow-[0_12px_24px_-8px_rgba(201,236,200,0.3)] active:scale-[0.98] transition-all duration-200 flex justify-center items-center gap-2" type="button">
+                    Start challenge
+                    <span class="material-symbols-outlined text-[20px]">local_florist</span>
+</button>
+<button class="w-full bg-transparent text-[#EEF6EE] font-button text-button py-[18px] px-6 rounded-full border border-[#73796f] hover:bg-[#272b26] active:scale-[0.98] transition-all duration-200" type="button">
+                    Not now
+                </button>
+</div>
+</div>
+</main>
+</body></html>

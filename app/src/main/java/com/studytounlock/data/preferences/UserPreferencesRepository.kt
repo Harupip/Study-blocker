@@ -19,7 +19,7 @@ class UserPreferencesRepository @Inject constructor(
 ) {
     val onboardingComplete: Flow<Boolean> = context.dataStore.data.map { it[ONBOARDING_COMPLETE] ?: false }
     val strictModeEnabled: Flow<Boolean> = context.dataStore.data.map { it[STRICT_MODE] ?: false }
-    val defaultUnlockMinutes: Flow<Int> = context.dataStore.data.map { it[DEFAULT_UNLOCK_MINUTES] ?: 10 }
+    val defaultUnlockMinutes: Flow<Int> = context.dataStore.data.map { it[DEFAULT_UNLOCK_MINUTES] ?: 1 }
     val defaultPassThreshold: Flow<Int> = context.dataStore.data.map { it[DEFAULT_PASS_THRESHOLD] ?: 80 }
 
     suspend fun setOnboardingComplete(value: Boolean) {

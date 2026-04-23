@@ -10,8 +10,8 @@ import javax.inject.Singleton
 @Singleton
 class BlockLauncher @Inject constructor(
     @ApplicationContext private val context: Context,
-) {
-    fun launch(packageName: String, unlockMinutes: Int, questionSetId: Long?) {
+) : LockOverlayLauncher {
+    override fun launch(packageName: String, unlockMinutes: Int, questionSetId: Long?) {
         val intent = Intent(context, LockActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra(LockActivity.EXTRA_PACKAGE_NAME, packageName)

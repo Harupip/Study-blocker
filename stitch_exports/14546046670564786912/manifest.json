@@ -1,0 +1,72 @@
+{
+    "project":  {
+                    "id":  "14546046670564786912",
+                    "title":  "Design System Integration"
+                },
+    "screens":  [
+                    {
+                        "id":  "db2d0cbb41c8435e99004a374f5d4831",
+                        "label":  "Match Pairs Challenge - Dark",
+                        "html":  "screens/match-pairs-challenge-dark.html",
+                        "image":  "screens/match-pairs-challenge-dark.png"
+                    },
+                    {
+                        "id":  "182c255602c94067bff9535ad29c7a3c",
+                        "label":  "Blocked Apps - Dark",
+                        "html":  "screens/blocked-apps-dark.html",
+                        "image":  "screens/blocked-apps-dark.png"
+                    },
+                    {
+                        "id":  "49756538c74241a18ed971fc4d7f82f8",
+                        "label":  "Lock Screen Intercept - Dark",
+                        "html":  "screens/lock-screen-intercept-dark.html",
+                        "image":  "screens/lock-screen-intercept-dark.png"
+                    },
+                    {
+                        "id":  "0125e37355e1432cbf8abdb634fa547b",
+                        "label":  "Match Pairs Challenge",
+                        "html":  "screens/match-pairs-challenge.html",
+                        "image":  "screens/match-pairs-challenge.png"
+                    },
+                    {
+                        "id":  "b02157e413e7486da4c0008bebbf8a6f",
+                        "label":  "Home Dashboard - True Dark Mode",
+                        "html":  "screens/home-dashboard-true-dark-mode.html",
+                        "image":  "screens/home-dashboard-true-dark-mode.png"
+                    },
+                    {
+                        "id":  "be30852342694f8d99706fafa26a1cbf",
+                        "label":  "Lock Screen Intercept",
+                        "html":  "screens/lock-screen-intercept.html",
+                        "image":  "screens/lock-screen-intercept.png"
+                    },
+                    {
+                        "id":  "22b227bebf024a68909a92e99b90fb90",
+                        "label":  "Blocked Apps",
+                        "html":  "screens/blocked-apps.html",
+                        "image":  "screens/blocked-apps.png"
+                    },
+                    {
+                        "id":  "3abb6b7e8a8740d7b2a2dc21e07a8306",
+                        "label":  "Home Dashboard",
+                        "html":  "screens/home-dashboard.html",
+                        "image":  "screens/home-dashboard.png"
+                    }
+                ],
+    "designSystems":  [
+                          {
+                              "instanceId":  "asset-stub-assets-99f4ec41369e4c4e890a386fcf290104-1776838106779",
+                              "assetId":  "assets/99f4ec41369e4c4e890a386fcf290104",
+                              "displayName":  "Study to Unlock - Dark Mode",
+                              "file":  "design-systems/study-to-unlock-dark-mode.json",
+                              "note":  "Stitch MCP exposed metadata only; no hosted download URL returned."
+                          },
+                          {
+                              "instanceId":  "asset-stub-assets-b64ea73e6296426fa583c6a3725a7168-1776833524133",
+                              "assetId":  "assets/b64ea73e6296426fa583c6a3725a7168",
+                              "displayName":  "Study to Unlock Design System",
+                              "file":  "design-systems/study-to-unlock-design-system.json",
+                              "note":  "Stitch MCP exposed metadata only; no hosted download URL returned."
+                          }
+                      ]
+}

@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
 data class MainUiState(
     val onboardingComplete: Boolean = false,
     val strictModeEnabled: Boolean = false,
-    val defaultUnlockMinutes: Int = 10,
+    val defaultUnlockMinutes: Int = 1,
     val permissionStatus: PermissionStatusBundle = PermissionStatusBundle(false, false, false),
     val blockedApps: List<BlockedAppEntity> = emptyList(),
     val installedApps: List<InstalledApp> = emptyList(),

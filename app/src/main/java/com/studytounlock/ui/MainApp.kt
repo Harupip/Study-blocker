@@ -13,13 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -30,9 +24,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,46 +39,70 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.studytounlock.core.navigation.NavRoutes
-import com.studytounlock.data.local.BlockedAppEntity
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainApp(viewModel: MainViewModel) {
     val uiState by viewModel.uiState.collectAsState()
     val navController = rememberNavController()
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = backStackEntry?.destination?.route ?: NavRoutes.DASHBOARD
+    val currentRoute = backStackEntry?.destination?.route
 
-    LaunchedEffect(uiState.onboardingComplete) {
-        if (!uiState.onboardingComplete) {
-            navController.navigate(NavRoutes.ONBOARDING) {
-                popUpTo(0)
+    DisposableEffect(lifecycleOwner, viewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.refresh()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(uiState.onboardingComplete, currentRoute) {
+        when (syncMainRoute(uiState.onboardingComplete, currentRoute)) {
+            NavRoutes.ONBOARDING -> {
+                navController.navigate(NavRoutes.ONBOARDING) {
+                    popUpTo(0)
+                }
+            }
+            NavRoutes.DASHBOARD -> {
+                navController.navigate(NavRoutes.DASHBOARD) {
+                    popUpTo(NavRoutes.ONBOARDING) { inclusive = true }
+                    launchSingleTop = true
+                }
             }
         }
     }
 
     Scaffold(
-        topBar = {
-            TopAppBar(title = { Text("Study to Unlock") })
-        },
+        // Keep the old shared TopAppBar here for future iterations if we return to a global shell.
+        // topBar = {
+        //     TopAppBar(title = { Text("Study to Unlock") })
+        // },
         bottomBar = {
             if (uiState.onboardingComplete) {
                 NavigationBar {
-                    listOf(
-                        NavItem(NavRoutes.DASHBOARD, "Dashboard", Icons.Outlined.Home),
-                        NavItem(NavRoutes.APP_PICKER, "Apps", Icons.Outlined.Apps),
-                        NavItem(NavRoutes.STUDY_SETS, "Study", Icons.Outlined.MenuBook),
-                        NavItem(NavRoutes.SETTINGS, "Settings", Icons.Outlined.Settings),
-                    ).forEach { item ->
+                    mainBottomNavItems().forEach { item ->
                         NavigationBarItem(
                             selected = currentRoute == item.route,
-                            onClick = { navController.navigate(item.route) },
+                            onClick = {
+                                navController.navigate(item.route) {
+                                    popUpTo(NavRoutes.DASHBOARD) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
                             icon = { Icon(item.icon, contentDescription = item.label) },
                             label = { Text(item.label) },
                         )
@@ -112,7 +130,12 @@ fun MainApp(viewModel: MainViewModel) {
                 )
             }
             composable(NavRoutes.DASHBOARD) {
-                DashboardScreen(state = uiState)
+                HomeDashboardScreen(
+                    state = uiState,
+                    onLockAppsClick = { navController.navigate(NavRoutes.APP_PICKER) },
+                    onStudySetsClick = { navController.navigate(NavRoutes.STUDY_SETS) },
+                    onEditBlockedClick = { navController.navigate(NavRoutes.APP_PICKER) },
+                )
             }
             composable(NavRoutes.APP_PICKER) {
                 AppPickerScreen(
@@ -126,6 +149,9 @@ fun MainApp(viewModel: MainViewModel) {
                     onAddSet = viewModel::addQuestionSet,
                 )
             }
+            composable(NavRoutes.ANALYTICS) {
+                AnalyticsPlaceholderScreen()
+            }
             composable(NavRoutes.SETTINGS) {
                 SettingsScreen(
                     state = uiState,
@@ -138,12 +164,6 @@ fun MainApp(viewModel: MainViewModel) {
         }
     }
 }
-
-private data class NavItem(
-    val route: String,
-    val label: String,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector,
-)
 
 @Composable
 private fun OnboardingScreen(
@@ -210,62 +230,6 @@ private fun PermissionCard(
             TextButton(onClick = onAction) {
                 Text(actionLabel)
             }
-        }
-    }
-}
-
-@Composable
-private fun DashboardScreen(state: MainUiState) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        item {
-            Text("Pause. Review. Then unlock.", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text("The blocker is the core. Learning is the gate that slows impulsive app opening.")
-        }
-        item {
-            MetricCard("Blocked attempts", state.dashboardSummary.totalBlockedAttempts.toString())
-        }
-        item {
-            MetricCard("Passed reviews", state.dashboardSummary.passedReviews.toString())
-        }
-        item {
-            MetricCard("Failed reviews", state.dashboardSummary.failedReviews.toString())
-        }
-        item {
-            MetricCard("Minutes unlocked", state.dashboardSummary.totalMinutesUnlocked.toString())
-        }
-        if (state.dashboardSummary.mostBlockedApps.isNotEmpty()) {
-            item {
-                Text("Most blocked apps", style = MaterialTheme.typography.titleLarge)
-            }
-            items(state.dashboardSummary.mostBlockedApps) { app ->
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(app.appName)
-                        Text("${app.attemptCount} attempts")
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun MetricCard(title: String, value: String) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(value, style = MaterialTheme.typography.headlineSmall)
         }
     }
 }
@@ -422,7 +386,7 @@ private fun SettingsScreen(
     onOpenAccessibility: () -> Unit,
     onOpenUsageAccess: () -> Unit,
 ) {
-    val options = listOf(5, 10, 15)
+    val options = settingsUnlockMinuteOptions()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(20.dp),

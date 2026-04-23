@@ -83,7 +83,12 @@ class LockViewModel @Inject constructor(
                 passThresholdPercent = state.passThreshold,
             )
             if (result.passed) {
-                unlockRepository.grantUnlock(packageName, unlockMinutes, result.scorePercent)
+                unlockRepository.grantUnlock(
+                    packageName = packageName,
+                    durationMinutes = unlockMinutes,
+                    scorePercent = result.scorePercent,
+                    questionSetId = questionSetId,
+                )
             }
             analyticsRepository.recordAttempt(
                 packageName = packageName,
